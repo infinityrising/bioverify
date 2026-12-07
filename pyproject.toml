@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bioverify"
+version = "0.1.0"
+description = "Deterministic primary-source provenance verification for AI-generated biomedical claims"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Zachary A. Silver, M.D., Ph.D." }]
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "requests>=2.31",
+]
+
+[project.scripts]
+bioverify = "bioverify.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bioverify*"]

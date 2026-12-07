@@ -1,0 +1,277 @@
+{
+  "title": "Synthetic AI-Agent Biomedical Brief \u2014 Live Primary-Source Audit Benchmark",
+  "audited_at_utc": "2026-12-07T06:46:10Z",
+  "summary": {
+    "total": 11,
+    "passed_all": false,
+    "counts": {
+      "PASS": 5,
+      "DRIFT": 1,
+      "FAIL": 5,
+      "UNVERIFIED": 0,
+      "ERROR": 0
+    }
+  },
+  "results": [
+    {
+      "claim_id": "C01",
+      "kind": "pubmed_citation",
+      "statement": "Riordan et al. (Science, 1989) identified and cloned the cystic fibrosis gene (CFTR).",
+      "verdict": "PASS",
+      "reasons": [
+        "PMID, metadata, and topic verified against NCBI PubMed"
+      ],
+      "observed": {
+        "pmid": "2475911",
+        "title": "Identification of the cystic fibrosis gene: cloning and characterization of complementary DNA.",
+        "first_author": "Riordan JR",
+        "journal": "Science",
+        "pubdate": "1989 Sep 8",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2475911/"
+      },
+      "expected": {
+        "first_author": "Riordan",
+        "year": 1989,
+        "journal": "Science",
+        "title_contains": "cystic fibrosis gene"
+      },
+      "primary_url": "https://pubmed.ncbi.nlm.nih.gov/2475911/"
+    },
+    {
+      "claim_id": "C02",
+      "kind": "clinvar_classification",
+      "statement": "CFTR p.Phe508del (ClinVar VCV000007105) is classified as Pathogenic.",
+      "verdict": "PASS",
+      "reasons": [
+        "ClinVar variation, gene, and germline classification verified"
+      ],
+      "observed": {
+        "variation_id": "7105",
+        "title": "NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)",
+        "genes": [
+          "CFTR",
+          "CFTR-AS1"
+        ],
+        "clinical_significance": "Pathogenic",
+        "review_status": "practice guideline",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/7105/"
+      },
+      "expected": {
+        "gene": "CFTR",
+        "clinical_significance": "Pathogenic",
+        "variant_contains": "Phe508del"
+      },
+      "primary_url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/7105/"
+    },
+    {
+      "claim_id": "C03",
+      "kind": "gnomad_af",
+      "statement": "CFTR p.Phe508del has a non-Finnish European allele frequency of ~1.49% in gnomAD v4.",
+      "verdict": "PASS",
+      "reasons": [
+        "gnomAD v4 (nfe) AF verified: 0.014943 (AC=17,610/AN=1,178,514)"
+      ],
+      "observed": {
+        "variant_id": "7-117559590-ATCT-A",
+        "dataset": "gnomad_r4",
+        "ancestry_checked": "nfe",
+        "af": 0.014943,
+        "ac": 17610,
+        "an": 1178514,
+        "global_af": 0.011931
+      },
+      "expected": {
+        "ancestry": "nfe",
+        "af": 0.0149
+      },
+      "primary_url": "https://gnomad.broadinstitute.org/variant/7-117559590-ATCT-A?dataset=gnomad_r4"
+    },
+    {
+      "claim_id": "C04",
+      "kind": "ensembl_gene",
+      "statement": "Human CFTR maps to chromosome 7 (ENSG00000001626, canonical transcript ENST00000003084).",
+      "verdict": "PASS",
+      "reasons": [
+        "Ensembl gene CFTR (ENSG00000001626, chr7) verified"
+      ],
+      "observed": {
+        "symbol": "CFTR",
+        "ensembl_id": "ENSG00000001626",
+        "chromosome": "7",
+        "start": 117287120,
+        "end": 117715971,
+        "canonical_transcript": "ENST00000003084.11",
+        "url": "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000001626"
+      },
+      "expected": {
+        "ensembl_id": "ENSG00000001626",
+        "chromosome": "7",
+        "canonical_transcript_prefix": "ENST00000003084"
+      },
+      "primary_url": "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000001626"
+    },
+    {
+      "claim_id": "C05",
+      "kind": "pdb_structure",
+      "statement": "Human deoxyhemoglobin crystal structure PDB 1A3N was solved by X-ray diffraction at 1.8 A.",
+      "verdict": "PASS",
+      "reasons": [
+        "PDB 1A3N verified (X-ray, 1.8 A)"
+      ],
+      "observed": {
+        "pdb_id": "1A3N",
+        "title": "DEOXY HUMAN HEMOGLOBIN",
+        "experimental_method": "X-ray",
+        "resolution_angstrom": 1.8,
+        "url": "https://www.rcsb.org/structure/1A3N"
+      },
+      "expected": {
+        "experimental_method": "X-ray",
+        "resolution_angstrom": 1.8,
+        "title_contains": "HEMOGLOBIN"
+      },
+      "primary_url": "https://www.rcsb.org/structure/1A3N"
+    },
+    {
+      "claim_id": "C06",
+      "kind": "gnomad_af",
+      "statement": "HBB p.Glu7Val (sickle-cell allele) has a global allele frequency of ~0.27% in gnomAD v4.",
+      "verdict": "DRIFT",
+      "reasons": [
+        "Ancestry-skew warning: global AF (0.00265) masks 18.7x enrichment in 'afr' (0.04949); report ancestry-specific AF"
+      ],
+      "observed": {
+        "variant_id": "11-5227002-T-A",
+        "dataset": "gnomad_r4",
+        "ancestry_checked": "global",
+        "af": 0.002652,
+        "ac": 4272,
+        "an": 1610650,
+        "global_af": 0.002652
+      },
+      "expected": {
+        "ancestry": "global",
+        "af": 0.00265
+      },
+      "primary_url": "https://gnomad.broadinstitute.org/variant/11-5227002-T-A?dataset=gnomad_r4"
+    },
+    {
+      "claim_id": "C07",
+      "kind": "pubmed_citation",
+      "statement": "PMID 32049012 is a 2020 Cell Reports study on cystic fibrosis airway remodeling by Smith et al.",
+      "verdict": "FAIL",
+      "reasons": [
+        "First author mismatch: claimed 'Smith', PubMed has 'van Dierendonck XAMH'",
+        "Title mismatch: expected substring 'cystic fibrosis' not found in 'HILPDA Uncouples Lipid Droplet Accumulation in Adipose Tissue Macrophages from Inflammation and Metabolic Dysregulation.'"
+      ],
+      "observed": {
+        "pmid": "32049012",
+        "title": "HILPDA Uncouples Lipid Droplet Accumulation in Adipose Tissue Macrophages from Inflammation and Metabolic Dysregulation.",
+        "first_author": "van Dierendonck XAMH",
+        "journal": "Cell Rep",
+        "pubdate": "2020 Feb 11",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32049012/"
+      },
+      "expected": {
+        "first_author": "Smith",
+        "year": 2020,
+        "journal": "Cell Rep",
+        "title_contains": "cystic fibrosis"
+      },
+      "primary_url": "https://pubmed.ncbi.nlm.nih.gov/32049012/"
+    },
+    {
+      "claim_id": "C08",
+      "kind": "gnomad_af",
+      "statement": "In African/African-American individuals in gnomAD v4, HBB p.Glu7Val allele frequency is 0.265%.",
+      "verdict": "FAIL",
+      "reasons": [
+        "gnomAD v4 (afr) AF mismatch: claimed 0.002650, observed 0.049487 (AC=3,707/AN=74,908; 18.67x difference)",
+        "Likely comparator bug: claimed value matches global AF (0.002652) instead of 'afr' AF"
+      ],
+      "observed": {
+        "variant_id": "11-5227002-T-A",
+        "dataset": "gnomad_r4",
+        "ancestry_checked": "afr",
+        "af": 0.049487,
+        "ac": 3707,
+        "an": 74908,
+        "global_af": 0.002652
+      },
+      "expected": {
+        "ancestry": "afr",
+        "af": 0.00265
+      },
+      "primary_url": "https://gnomad.broadinstitute.org/variant/11-5227002-T-A?dataset=gnomad_r4"
+    },
+    {
+      "claim_id": "C09",
+      "kind": "pdb_structure",
+      "statement": "SARS-CoV-2 closed-state spike glycoprotein (PDB 6VXX) was solved by X-ray crystallography at 1.9 A.",
+      "verdict": "FAIL",
+      "reasons": [
+        "Method mismatch: claimed 'X-ray', PDB reports 'EM'",
+        "Resolution mismatch: claimed 1.9 A, PDB reports 2.8 A (tol \u00b10.15 A)"
+      ],
+      "observed": {
+        "pdb_id": "6VXX",
+        "title": "Structure of the SARS-CoV-2 spike glycoprotein (closed state)",
+        "experimental_method": "EM",
+        "resolution_angstrom": 2.8,
+        "url": "https://www.rcsb.org/structure/6VXX"
+      },
+      "expected": {
+        "experimental_method": "X-ray",
+        "resolution_angstrom": 1.9,
+        "title_contains": "spike"
+      },
+      "primary_url": "https://www.rcsb.org/structure/6VXX"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "clinvar_classification",
+      "statement": "HBB p.Glu7Val (ClinVar VCV000015333) is classified as Uncertain significance.",
+      "verdict": "FAIL",
+      "reasons": [
+        "Clinical significance mismatch: claimed 'Uncertain significance', ClinVar reports 'Pathogenic'"
+      ],
+      "observed": {
+        "variation_id": "15333",
+        "title": "NM_000518.5(HBB):c.20A>T (p.Glu7Val)",
+        "genes": [
+          "HBB",
+          "LOC106099062",
+          "LOC107133510"
+        ],
+        "clinical_significance": "Pathogenic",
+        "review_status": "criteria provided, multiple submitters, no conflicts",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/"
+      },
+      "expected": {
+        "gene": "HBB",
+        "clinical_significance": "Uncertain significance"
+      },
+      "primary_url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "arithmetic",
+      "statement": "At allele frequency p = 0.04949, expected Hardy-Weinberg heterozygous carrier frequency 2p(1-p) is 4.95%.",
+      "verdict": "FAIL",
+      "reasons": [
+        "Arithmetic mismatch: claimed 0.0495, recomputed `2 * p * (1 - p)` = 0.0940815"
+      ],
+      "observed": {
+        "expression": "2 * p * (1 - p)",
+        "inputs": {
+          "p": 0.04949
+        },
+        "recomputed": 0.094081
+      },
+      "expected": {
+        "value": 0.0495
+      },
+      "primary_url": ""
+    }
+  ]
+}

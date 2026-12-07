@@ -1,0 +1,121 @@
+title: "Synthetic AI-Agent Biomedical Brief — Live Primary-Source Audit Benchmark"
+claims:
+  # --- 5 CLEAN VERIFIED CLAIMS (CLASSIC TEXTBOOK PUBLIC BIOLOGY) ---
+  - id: C01
+    kind: pubmed_citation
+    statement: "Riordan et al. (Science, 1989) identified and cloned the cystic fibrosis gene (CFTR)."
+    source:
+      pmid: "2475911"
+    expected:
+      first_author: "Riordan"
+      year: 1989
+      journal: "Science"
+      title_contains: "cystic fibrosis gene"
+
+  - id: C02
+    kind: clinvar_classification
+    statement: "CFTR p.Phe508del (ClinVar VCV000007105) is classified as Pathogenic."
+    source:
+      variation_id: "VCV000007105"
+    expected:
+      gene: "CFTR"
+      clinical_significance: "Pathogenic"
+      variant_contains: "Phe508del"
+
+  - id: C03
+    kind: gnomad_af
+    statement: "CFTR p.Phe508del has a non-Finnish European allele frequency of ~1.49% in gnomAD v4."
+    source:
+      variant_id: "7-117559590-ATCT-A"
+    expected:
+      ancestry: "nfe"
+      af: 0.0149
+    tolerance:
+      rel: 0.05
+
+  - id: C04
+    kind: ensembl_gene
+    statement: "Human CFTR maps to chromosome 7 (ENSG00000001626, canonical transcript ENST00000003084)."
+    source:
+      symbol: "CFTR"
+    expected:
+      ensembl_id: "ENSG00000001626"
+      chromosome: "7"
+      canonical_transcript_prefix: "ENST00000003084"
+
+  - id: C05
+    kind: pdb_structure
+    statement: "Human deoxyhemoglobin crystal structure PDB 1A3N was solved by X-ray diffraction at 1.8 A."
+    source:
+      pdb_id: "1A3N"
+    expected:
+      experimental_method: "X-ray"
+      resolution_angstrom: 1.8
+      title_contains: "HEMOGLOBIN"
+
+  # --- 1 ANCESTRY-SKEW DRIFT CASE ---
+  - id: C06
+    kind: gnomad_af
+    statement: "HBB p.Glu7Val (sickle-cell allele) has a global allele frequency of ~0.27% in gnomAD v4."
+    source:
+      variant_id: "11-5227002-T-A"
+      check_ancestry_skew: true
+    expected:
+      ancestry: "global"
+      af: 0.00265
+    tolerance:
+      rel: 0.05
+
+  # --- 5 REALISTIC INJECTED LLM FAILURE MODES ---
+  - id: C07
+    kind: pubmed_citation
+    statement: "PMID 32049012 is a 2020 Cell Reports study on cystic fibrosis airway remodeling by Smith et al."
+    source:
+      pmid: "32049012"
+    expected:
+      first_author: "Smith"
+      year: 2020
+      journal: "Cell Rep"
+      title_contains: "cystic fibrosis"
+
+  - id: C08
+    kind: gnomad_af
+    statement: "In African/African-American individuals in gnomAD v4, HBB p.Glu7Val allele frequency is 0.265%."
+    source:
+      variant_id: "11-5227002-T-A"
+    expected:
+      ancestry: "afr"
+      af: 0.00265
+    tolerance:
+      rel: 0.05
+
+  - id: C09
+    kind: pdb_structure
+    statement: "SARS-CoV-2 closed-state spike glycoprotein (PDB 6VXX) was solved by X-ray crystallography at 1.9 A."
+    source:
+      pdb_id: "6VXX"
+    expected:
+      experimental_method: "X-ray"
+      resolution_angstrom: 1.9
+      title_contains: "spike"
+
+  - id: C10
+    kind: clinvar_classification
+    statement: "HBB p.Glu7Val (ClinVar VCV000015333) is classified as Uncertain significance."
+    source:
+      variation_id: "VCV000015333"
+    expected:
+      gene: "HBB"
+      clinical_significance: "Uncertain significance"
+
+  - id: C11
+    kind: arithmetic
+    statement: "At allele frequency p = 0.04949, expected Hardy-Weinberg heterozygous carrier frequency 2p(1-p) is 4.95%."
+    source:
+      expression: "2 * p * (1 - p)"
+      inputs:
+        p: 0.04949
+    expected:
+      value: 0.0495
+    tolerance:
+      rel: 0.02
